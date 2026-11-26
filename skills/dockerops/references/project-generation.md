@@ -51,18 +51,19 @@ ENTRYPOINT ["/usr/local/bin/tool"]
 - 聚合发布必须先构建成功再推送、再校验，使用顺序 recipe；禁止并列 prerequisites 造成 make -j 并发推送未完成镜像。多服务必须在父入口生成一次版本并传递，不能在每个子进程重复生成不同版本。
 
 ```make
-# 项目根 Makefile；已确认采用 test 环境。
+# 项目根 Makefile 发布部分；已确认采用 test 环境。
 .PHONY: docker-build-test docker-push-test docker-verify-test publish-test
 
 docker-build-test:
-	bash .sdkit/docker/test/build.sh
+	bash .sdkit/docker/test/build.sh "$$VERSION"
 
 docker-push-test:
-	bash .sdkit/docker/test/publish.sh
+	bash .sdkit/docker/test/publish.sh "$$VERSION"
 
 docker-verify-test:
-	bash .sdkit/docker/test/verify.sh
+	bash .sdkit/docker/test/verify.sh "$$VERSION"
 
+publish-test: export VERSION := $(or $(VERSION),$(shell date -u +%Y%m%dT%H%M%SZ))
 publish-test:
 	$(MAKE) docker-build-test
 	$(MAKE) docker-push-test

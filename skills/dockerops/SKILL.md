@@ -13,7 +13,7 @@ Docker 构建与发布统一使用本 Skill。基础镜像库维护与业务项�
 |---|---|
 | 查询镜像、选择基础镜像/builder，核对 Dockerfile 镜像引用 | [镜像选择与接入](references/selection.md) |
 | 基础镜像/版本缺失、锁记录异常，或新增/升级共享 builder | [镜像选择](references/selection.md)、[镜像库同步与发布](references/publication.md) |
-| 为项目生成 Dockerfile、构建发布脚本、Compose/Nginx 示例与 Make 快捷入口，或迁移旧布局 | [项目固定布局](references/project-layout.md)、[项目文件生成](references/project-generation.md)、[运行示例与快捷入口](references/runtime-examples.md)；涉及镜像再读镜像选择 |
+| 为项目生成 Dockerfile、构建发布脚本、Compose/Nginx 示例与 Make 快捷入口，整理发布 Makefile 或命令帮助，或迁移旧布局 | [项目固定布局](references/project-layout.md)、[项目文件生成](references/project-generation.md)、[运行示例与快捷入口](references/runtime-examples.md)；涉及镜像再读镜像选择 |
 | 业务镜像构建、推送、验证，或按授权更新/恢复容器运行环境 | [项目固定布局](references/project-layout.md)、[业务构建发布](references/project-release.md)；缺文件时追加项目文件生成 |
 | Webhook 检查、配置、发送或失败补发（webhook check/setup/send） | [Webhook 子任务](references/webhook.md)、[项目固定布局](references/project-layout.md)；关联镜像发布时再读业务构建发布 |
 | 绑定镜像库目录与远端 URL、迁移私有配置、Git 同步与跨会话检查 | [配置与仓库协作](references/repository.md) |
@@ -29,7 +29,8 @@ Docker 构建与发布统一使用本 Skill。基础镜像库维护与业务项�
 3. 新增或修改基础镜像引用、或用户要求查询镜像库时，解析镜像库配置，用[清单工具](scripts/catalog.py)查询记录，再核验实际远端。缺少匹配镜像时进入镜像库流程；用户指定其他来源时服从其要求。执行既有构建发布不自动更换镜像来源，也不要求改造项目来接入镜像库。
 4. 明确整理任务必须按固定布局的职责分类验收，不能只搬文件；按已授权范围执行生成、离线检查、构建、推送与验证；服务器更新、webhook、清理和 Git 写入分别判断授权，禁止由命令名称推导权限。
 5. 业务镜像默认发布版本号和 `latest`，部署拉取 `latest`。前端发布必须启用静态资源 gzip 并核验访问入口。项目有明确例外时按项目规则执行，细节见[业务构建发布](references/project-release.md)。
-6. 分别报告文件生成、验证、镜像发布和真实运行验收；未执行阶段必须明确，禁止将静态记录或 push 成功说成已上线。
+6. 新建或整理发布 Makefile 时，必须提供一条无需手填版本号的构建发布命令。默认让 `make` 与 `make help` 显示同一份分组对齐的帮助，按[根 Makefile 快捷目标](references/runtime-examples.md#根-makefile-快捷目标)核对兼容性。
+7. 分别报告文件生成、验证、镜像发布和真实运行验收；未执行阶段必须明确，禁止将静态记录或 push 成功说成已上线。
 
 ## 共同门禁
 
