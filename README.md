@@ -18,7 +18,7 @@ Opinionated SDKit 工程约定，以可升级 Agent Skills 的形式分发。它
 | 框架 framework | `sdkit-go-core`、`sdkit-rust-core`（兼容：`sdkit`、`rust-sdcore`） |
 | 模板 template | `sdbase-go`、`sdbase-lite`、`sdbase-vab-admin`、`sdbase-admin-lite`、`sdbase-nuxtjs-portal`、`sdbase-flutter-app`（兼容：`sdkitgo`、`vab-admin`、`nuxtjs`） |
 | 运维 operations | `dockerops`、`npmops`、`sdkit-cfops`、`sdenv`、`swops` |
-| 产品 product | `foundry`、`wikiops` |
+| 产品 product | `foundry`、`wikiops`、`sdkit-docs` |
 | 管理 management | `sdkit-skills` |
 
 管理 Skill 入口：[sdkit-skills](skills/sdkit-skills/SKILL.md)。本地标准库 CLI：
@@ -79,6 +79,7 @@ python3 skills/sdkit-skills/scripts/manager.py update sdbase-go --target /path/t
 | [`sdkit-cfops`](skills/sdkit-cfops/SKILL.md) | Cloudflare Pages 静态站、Nuxt Pages SSR 与 Worker 的目标预检、构建发布、上线验收及回滚检查 |
 | `wikiops` | 检索知识库并引用来源回答，聊天方法、排障与决策入库，旧知识维护、迁移和 VitePress / Cloudflare 门户维护，包含 DeepSeek 分享提取 |
 | `foundry`（专用） | 绑定 `huwenlong92/product-docs` 的产品规划、PRD、技术方案、App/官网原型、项目初始化导入与交付验收 |
+| `sdkit-docs` | 把 `xxx-docs` 仓库或项目内 `docs/` 统一为 00-08 分区、状态纪律、六份开发就绪基线与 ADR 决策总账 |
 
 ## 个人配置
 

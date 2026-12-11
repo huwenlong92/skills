@@ -133,6 +133,11 @@
       "name": "deepseek-usage",
       "category": "operations",
       "path": "skills/deepseek-usage"
+    },
+    {
+      "name": "sdkit-docs",
+      "category": "product",
+      "path": "skills/sdkit-docs"
     }
   ]
 }
